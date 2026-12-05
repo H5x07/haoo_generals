@@ -232,6 +232,7 @@ huang:addSkills { "huang__daoshi", "huang__luoze" }
 
 local cha = General:new(luanze, "cha__cha", "haoo", 3, 3)
 cha.prefix = "临颧"
+cha.trueName = "linchengyuan"
 cha:addSkills { "cha__beizhi", "cha__bifa", "cha__jiaji", "cha__zhengdu" }
 cha:addRelatedSkills { "cha__jinghua" }
 Fk:loadTranslationTable {
