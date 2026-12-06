@@ -3,6 +3,9 @@ extension.extensionName = "haoo_generals"
 
 local luanze = Package:new("haoo_luanze")
 luanze.extensionName = "haoo_generals"
+
+local honggui = Package:new("haoo_honggui")
+honggui.extensionName = "haoo_generals"
 if Client then
   require("packages.haoo_generals.sp_lin_client")(Client)
 end
@@ -12,6 +15,7 @@ extension:loadSkillSkelsByPath("./packages/haoo_generals/pkg/haoo_generals/skill
 Fk:loadTranslationTable {
   ["haoo_generals"] = "铁群新设",
   ["haoo_luanze"] = "乱泽",
+  ["haoo_honggui"] = "洪归",
   ["haoo"] = "铁",
   ["zheng"] = "蒸",
   ["hg_tie"] = "铁",
@@ -171,25 +175,25 @@ General:new(extension, "haoo__wanglei", "zheng", 3):addSkills { "haoo__xuanjian"
 General:new(extension, "haoo__chenjinkun", "zheng", 4):addSkills {
   "haoo__shenkun", "haoo__yangjing", "haoo__xianzhe", "haoo__wuyi",
 }
-General:new(extension, "hg__tao", "hg_tie", 4, 4):addSkills {
+General:new(honggui, "hg__tao", "hg_tie", 4, 4):addSkills {
   "hg__yuanqi", "hg__dongshen", "hg__chaowei",
 }
-local nanmingbi = General:new(extension, "lz__nanmingbi", "hg_tie", 4, 4)
+local nanmingbi = General:new(honggui, "lz__nanmingbi", "hg_tie", 4, 4)
 nanmingbi.trueName = "hongkainan"
 nanmingbi:addSkills {
   "lz__jiangli", "lz__luguan",
 }
-local guozhou = General:new(extension, "sha__guozhou", "hg_tie", 4, 4, General.Male)
+local guozhou = General:new(honggui, "sha__guozhou", "hg_tie", 4, 4, General.Male)
 -- 殺郭周 is the full name; 殺 is not an edition prefix.
 guozhou.prefix = nil
 guozhou:addSkills {
   "sha__jimi", "sha__manbo", "sha__jiahao",
 }
-local wushilin = General:new(extension, "bo__wushilin", "hg_tie", 4, 4)
+local wushilin = General:new(honggui, "bo__wushilin", "hg_tie", 4, 4)
 wushilin.prefix = nil
 wushilin:addSkills { "bo__jige", "bo__dansi" }
 wushilin:addRelatedSkills { "jiang", "jiyuan", "shenji", "quanji", "wusheng" }
-local aizhake = General:new(extension, "azk__aizhake", "hg_tie", 4, 4)
+local aizhake = General:new(honggui, "azk__aizhake", "hg_tie", 4, 4)
 aizhake.prefix = nil
 aizhake:addSkills { "azk__xingye", "azk__mangren" }
 aizhake:addRelatedSkills { "azk__qixing" }
@@ -219,7 +223,7 @@ lin_sp.prefix = "狂徒之渊"
 lin_sp.trueName = "wushilin"
 lin_sp:addSkills { "ts__tianjie", "ts__tianhou", "ts__tiansi", "ts__tianming" }
 
-local fuban = General:new(extension, "fb__fuban", "god", 3, 3, General.Male)
+local fuban = General:new(honggui, "fb__fuban", "god", 3, 3, General.Male)
 fuban.subkingdom = "hg_tie"
 fuban.prefix = nil
 fuban:addSkills { "fb__hufu", "fb__bangban" }
@@ -232,6 +236,7 @@ huang:addSkills { "huang__daoshi", "huang__luoze" }
 
 local cha = General:new(luanze, "cha__cha", "haoo", 3, 3)
 cha.prefix = "临颧"
+cha.trueName = "linchengyuan"
 cha:addSkills { "cha__beizhi", "cha__bifa", "cha__jiaji", "cha__zhengdu" }
 cha:addRelatedSkills { "cha__jinghua" }
 Fk:loadTranslationTable {
@@ -273,7 +278,7 @@ Fk:loadTranslationTable {
   ["~mt__motian"] = "",
 }
 
-local motian = General:new(extension, "mt__motian", "hg_tie", 4, 4, General.Male)
+local motian = General:new(honggui, "mt__motian", "hg_tie", 4, 4, General.Male)
 motian.prefix = nil
 motian:addSkills { "mt__houfu", "mt__tianji", "mt__chouba" }
 motian:addRelatedSkills { "tiandu" }
@@ -287,10 +292,10 @@ Fk:loadTranslationTable {
   ["~slg__shenglugao"] = "",
 }
 
-local shenglugao = General:new(extension, "slg__shenglugao", "hg_tie", 4, 4, General.Male)
+local shenglugao = General:new(honggui, "slg__shenglugao", "hg_tie", 4, 4, General.Male)
 shenglugao.prefix = nil
 shenglugao:addSkills { "slg__shaohuo", "slg__maoting" }
 
 require("packages.haoo_generals.fuban").installKingdomChoice(Fk)
 
-return { extension, luanze }
+return { extension, luanze, honggui }

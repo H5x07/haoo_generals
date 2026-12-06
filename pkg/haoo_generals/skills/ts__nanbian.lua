@@ -37,7 +37,7 @@ local function isNanbianShade(card)
   return type(areas) == "table" and table.contains(areas, Card.PlayerHand)
 end
 
--- Refresh once per event, even when seat 1 is dead or nobody owns Nanbian.
+-- Refresh once per event, including when seat 1 is dead.
 for _, refresh_event in ipairs({ fk.GameStart, fk.AfterCardsMove }) do
   nanbian:addEffect(refresh_event, {
     global = true,
@@ -60,8 +60,11 @@ for _, refresh_event in ipairs({ fk.GameStart, fk.AfterCardsMove }) do
           end
         end
       end
+      local hasNanbian = table.find(room.players, function(p)
+        return p:hasSkill(nanbian.name, true, true)
+      end) ~= nil
       for _, p in ipairs(room.players) do
-        local n = #getShadeIds(p)
+        local n = hasNanbian and #getShadeIds(p) or 0
         if p:getMark("@ts__nanbian") ~= n then
           room:setPlayerMark(p, "@ts__nanbian", n)
         end
@@ -202,12 +205,26 @@ nanbian:addTest(function(room, me)
     lu.assertEquals(reused, { shade.id })
     room:moveCardTo(reused, Card.PlayerHand, me, fk.ReasonJustMove)
     lu.assertEquals(shade:getMark(mark), 0)
+    room:moveCardTo(reused, Card.PlayerHand, other, fk.ReasonGive, "ts__mengyan", nil, false, me)
+    lu.assertEquals(shade:getMark(mark), 0)
+    room:moveCardTo(shade.id, Card.Void, nil, fk.ReasonJustMove)
 
-    room:setCardMark(shade, mark, { Card.PlayerHand })
-    room:moveCardTo(shade.id, Card.PlayerHand, other, fk.ReasonGive)
+    obtainShade(room, other, 1)
+    lu.assertEquals(shade:getMark(mark), { Card.PlayerHand })
+    room:moveCardTo({ shade.id }, Card.PlayerHand, me, fk.ReasonGive, "ts__mengyan", nil, false, other)
+    lu.assertEquals(room:getCardOwner(shade.id), me)
     lu.assertEquals(shade:getMark(mark), { Card.PlayerHand })
     room:moveCardTo(shade.id, Card.Void, nil, fk.ReasonJustMove)
     lu.assertEquals(shade:getMark(mark), 0)
+
+    room:handleAddLoseSkills(me, nanbian.name)
+    room:moveCardTo(shade.id, Card.PlayerHand, other, fk.ReasonJustMove)
+    lu.assertEquals(other:getMark("@ts__nanbian"), 1)
+
+    room:handleAddLoseSkills(me, "-" .. nanbian.name)
+    room:moveCardTo(shade.id, Card.PlayerHand, me, fk.ReasonGive)
+    lu.assertEquals(me:getMark("@ts__nanbian"), 0)
+    lu.assertEquals(other:getMark("@ts__nanbian"), 0)
   end)
 end)
 
