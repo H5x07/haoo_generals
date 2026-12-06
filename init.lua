@@ -14,4 +14,4 @@ Fk:addPostLoadFunc(function()
   Fk:loadTranslationTable { ["@@tongqu"] = "渠" }
 end)
 
-return { extensions[1], extensions[2] }
+return { extensions[1], extensions[2], extensions[3] }
