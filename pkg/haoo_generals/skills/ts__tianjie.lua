@@ -104,9 +104,9 @@ skill:addEffect(fk.Death, {
 })
 
 Fk:loadTranslationTable {
-  ["ts__tianjie"] = "天劫",
+  ["ts__tianjie"] = "<font color='#C080C8'>天</font>劫",
   ["ts__lin_jie"] = "劫",
-  [":ts__tianjie"] = "出牌阶段限一次，你可展示X张手牌，获得X名角色各一张牌，后进行X次闪电判定。因此法失去最后一张手牌的角色代替你进行一次闪电判定。",
+  [":ts__tianjie"] = "出牌阶段限一次，你可<font color='#C080C8'>展示X张手牌，</font>获得X名角色各一张牌<font color='#C080C8'>，后进行X次闪电判定</font>。因此法失去<font color='#C080C8'>最后一张</font>手牌的角色<font color='#C080C8'>代替你</font>进行一次闪电判定。",
   [":ts__tianjie_awakened"] = "出牌阶段限一次，你可获得X名角色各一张牌。因此法失去手牌的角色进行一次闪电判定。",
   ["#ts__tianjie-active"] = "天劫：选择X名其他角色，各获得一张手牌或装备；觉醒前须展示X张手牌",
   ["#ts__tianjie-targets"] = "天劫：选择至少一名有手牌或装备的其他角色（人数为X）",

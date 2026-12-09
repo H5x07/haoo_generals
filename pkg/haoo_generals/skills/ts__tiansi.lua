@@ -17,9 +17,9 @@ skill:addEffect(fk.DamageInflicted, {
 })
 
 Fk:loadTranslationTable {
-  ["ts__tiansi"] = "天私",
+  ["ts__tiansi"] = "<font color='#C080C8'>天</font>私",
   ["ts__lin_si"] = "私",
-  [":ts__tiansi"] = "锁定技，每回合限一次，当你受到无来源伤害时，防止之。",
+  [":ts__tiansi"] = "<font color='#C080C8'>锁定技，每回合限一次，当你受到</font>无<font color='#C080C8'>来源伤害时，防</font>止之。",
   [":ts__tiansi_awakened"] = "无止之。",
 }
 
