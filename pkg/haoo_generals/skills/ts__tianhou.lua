@@ -68,9 +68,9 @@ skill:addEffect(fk.DamageCaused, {
 })
 
 Fk:loadTranslationTable {
-  ["ts__tianhou"] = "天侯",
+  ["ts__tianhou"] = "<font color='#C080C8'>天</font>侯",
   ["ts__lin_hou"] = "侯",
-  [":ts__tianhou"] = "锁定技，当你将获得其他角色的手牌时，其可交给你1点体力防止之，你无法对没有手牌的角色造成伤害。",
+  [":ts__tianhou"] = "锁定技，当你将获得其他角色的手牌时，其可交给你1点体力防止之<font color='#C080C8'>，你无法对没有手牌的角色造成伤害</font>。",
   [":ts__tianhou_awakened"] = "锁定技，当你将获得其他角色的手牌时，其可交给你1点体力防止之。",
   ["#ts__tianhou-pay"] = "天侯：是否失去1点体力，令%src回复1点体力，防止其本次获得你的手牌？",
 }
