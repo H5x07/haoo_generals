@@ -108,7 +108,7 @@ Fk:loadTranslationTable {
   ["~ts__jiekang"] = "广陵散，终有绝响……",
 
   ["ts__lin"] = "霖",
-  ["#ts__lin"] = "周好",
+  ["#ts__lin"] = "绉郝",
   ["designer:ts__lin"] = "自制",
   ["cv:ts__lin"] = "自制",
   ["illustrator:ts__lin"] = "自制",
@@ -204,10 +204,10 @@ zengyixiong:addRelatedSkills { "paoxiao", "benxi", "zhuhai" }
 
 -- 角标（prefix）默认取 id 中 "__" 之前的部分（此处为 ts），自制的 ts 系武将改成称号
 local lin = General:new(luanze, "ts__lin", "haoo", 3)
-lin.prefix = "周好"
+lin.prefix = "绉郝"
 -- 与殺郭周（sha__guozhou）互为同名武将
 lin.trueName = "guozhou"
-lin:addSkills { "ts__jiba", "ts__pojie" }
+lin:addSkills { "ts__jiba", "ts__pojie", "ts__youpan", "ts__bingdu" }
 
 local yuji = General:new(luanze, "ts__yuji", "qun", 3)
 yuji.prefix = "惑乱人心"

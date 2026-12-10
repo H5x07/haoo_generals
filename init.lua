@@ -1,6 +1,9 @@
 local extensions = require "packages.haoo_generals.pkg.haoo_generals"
 require("packages.haoo_generals.guozhou_client")(Client or Fk.Base.ClientBase)
 if Client then
+  require("packages.haoo_generals.youpan_client").hook(Client)
+end
+if Client then
   require("packages.haoo_generals.hongkainan_client")(Client)
 end
 
