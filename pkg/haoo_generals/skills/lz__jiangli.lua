@@ -1,5 +1,6 @@
 local skill = fk.CreateSkill {
   name = "lz__jiangli",
+  global = true,
 }
 
 local choice_mark = "@lz__jiangli-turn"
@@ -100,7 +101,7 @@ skill:addEffect(fk.AfterCardsMove, {
       if move.from == player and move.moveReason == fk.ReasonDiscard and move.skillName == "phase_discard" then
         for _, info in ipairs(move.moveInfo) do
           if info.fromArea == Card.PlayerHand then
-            local suit = Fk:getCardById(info.cardId, true).suit
+            local suit = Fk:getCardById(info.cardId, true):getSuitString(true)
             if not table.insertIfNeed(progress, suit) then
               finishZhengsu(player, false)
               return

@@ -42,6 +42,7 @@ skill:addEffect("filter", {
   end,
   view_as = function(self, player, card)
     local result = Fk:cloneCard(player:getMark(mark), card.suit, card.number)
+    if not result then return nil end
     result.skillName = skill.name
     return result
   end,
