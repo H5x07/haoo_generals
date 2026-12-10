@@ -39,6 +39,13 @@ skill:addAcquireEffect(function(self, player)
   end
 end)
 
+skill:addLoseEffect(function(self, player)
+  if player:getMark("fb__hufu_slot") ~= 0 then
+    player.room:setPlayerMark(player, "fb__hufu_slot", 0)
+    player.room:removePlayerEquipSlots(player, Player.ArmorSlot)
+  end
+end)
+
 Fk:loadTranslationTable {
   ["fb__hufu"] = "祜服",
   [":fb__hufu"] = "你拥有一个额外防具栏。你可将一张手牌或装备区里的非防具装备牌，按花色♠/♥♦/♣当【藤甲】/【女装】/【白银狮子】使用，且转化的防具附带【英姿】。每件防具提供的【英姿】分别生效。",
