@@ -166,8 +166,8 @@ Fk:loadTranslationTable {
   ["~huang__huang"] = "",
 }
 
-General:new(extension, "haoo__hongkainan", "zheng", 4):addSkills { "haoo__jiangli" }
-local hongkainan2 = General:new(extension, "haoo__hongkainan2", "zheng", 4)
+General:new(extension, "haoo__hongkainan", "hg_tie", 4):addSkills { "haoo__jiangli" }
+local hongkainan2 = General:new(extension, "haoo__hongkainan2", "hg_tie", 4)
 -- 与洪凯南（haoo__hongkainan）、南明毕（lz__nanmingbi）互为同名武将
 hongkainan2.trueName = "hongkainan"
 hongkainan2:addSkills { "haoo__tongnan" }

@@ -10,7 +10,9 @@ jiba:addEffect("invalidity", {
   global = true,
   recheck_invalidity = true,
   invalidity_func = function(self, player, skill)
-    return skill:getSkeleton().name ~= jiba.name
+    local name = skill:getSkeleton().name
+    -- Recast is a card action implemented as an active skill.
+    return name ~= jiba.name and name ~= "recast"
       and not skill:isEquipmentSkill(player)
       and player:hasSkill(jiba.name, true)
   end,
@@ -44,6 +46,15 @@ jiba:addTest(function(room, me)
   local target, recipient = room.players[2], room.players[3]
   FkTest.RunAddSkills(me, jiba.name)
   FkTest.runInRoom(function()
+    local chain = room:printCard("iron_chain")
+    room:obtainCard(me, chain)
+    local recast = chain.special_skills[1]
+    lu.assertTrue(Fk.skills[recast]:canUse(me))
+    local hand_size = me:getHandcardNum()
+    room:handleUseCardReply(me, { card = chain.id, targets = {}, special_skill = recast })
+    lu.assertEquals(room:getCardArea(chain.id), Card.DiscardPile)
+    lu.assertEquals(me:getHandcardNum(), hand_size)
+
     local sword = room:printCard("qinggang_sword")
     local shield = room:printCard("nioh_shield")
     room:useCard { from = me, tos = { me }, card = sword }
